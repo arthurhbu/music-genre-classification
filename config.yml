@@ -1,0 +1,13 @@
+data:
+  raw_data_path: "data/original_spectogram_music_dataset/"
+  wavelet_decomposition_data_path: "data/spectogram_wavelet_decomposition_data/"
+  wavelet_hog_data_path: "data/spectogram_wavelet_hog_data/"
+  hog_data_path: "data/spectogram_hog_data/"
+
+wavelet_config:
+  config_1:
+    wavelet: "db4"
+    mode: "periodization"
+  config_2:
+    wavelet: "haar"
+    mode: "symmetric"
