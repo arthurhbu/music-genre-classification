@@ -1,0 +1,50 @@
+{
+  "accuracy": 0.5011,
+  "excellent_classes": [
+    "bachata",
+    "merengue",
+    "tango"
+  ],
+  "good_classes": [
+    "bolero"
+  ],
+  "poor_classes": [
+    "axe",
+    "forro",
+    "gaucha",
+    "pagode",
+    "salsa",
+    "sertaneja"
+  ],
+  "recommendations": {
+    "Imediatas (Alto Impacto)": [
+      "Testar features de Wavelet Haar para comparação (já disponível)",
+      "Testar features HOG simples (sem wavelet) para baseline",
+      "Aumentar número de trials no Optuna de 15 para 50-100",
+      "Implementar ensemble de múltiplos tipos de features",
+      "Ajustar parâmetros do HOG (orientations, pixels_per_cell menores)"
+    ],
+    "Médio Prazo (Melhorias Incrementais)": [
+      "Adicionar features estatísticas dos coeficientes wavelet (média, std, skewness)",
+      "Implementar seleção de features (eliminar features com baixa variância)",
+      "Testar outros algoritmos: Random Forest, SVM, LightGBM",
+      "Aplicar PCA para redução de dimensionalidade",
+      "Criar features específicas para distinguir gêneros brasileiros"
+    ],
+    "Longo Prazo (Mudanças Estruturais)": [
+      "Implementar classificação hierárquica (primeiro grupo, depois classe)",
+      "Adicionar features de MFCC ou outras características espectrais",
+      "Aplicar data augmentation nas imagens de espectrograma",
+      "Usar transfer learning com CNNs pré-treinadas",
+      "Coletar mais dados para classes problemáticas"
+    ]
+  },
+  "next_steps": [
+    "1. Comparar performance entre HOG, Wavelet DB4+HOG e Wavelet Haar+HOG",
+    "2. Aumentar trials do Optuna e re-treinar modelo",
+    "3. Testar diferentes configurações de HOG (orientations=8, pixels_per_cell=[32,32])",
+    "4. Implementar ensemble combinando múltiplos tipos de features",
+    "5. Analisar matriz de confusão detalhada para identificar confusões específicas",
+    "6. Testar outros algoritmos (Random Forest, LightGBM) para comparação"
+  ]
+}

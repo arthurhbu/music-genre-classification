@@ -1,0 +1,13 @@
+name: music_genre_classification-train
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.10
+  - numpy 
+  - scikit-learn
+  - xgboost
+  - optuna
+  - matplotlib
+  - seaborn
+  - pandas

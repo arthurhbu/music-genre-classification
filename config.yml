@@ -1,8 +1,9 @@
 data:
   raw_data_path: "data/original_spectogram_music_dataset/"
-  wavelet_decomposition_data_path: "data/spectogram_wavelet_decomposition_data/"
-  wavelet_hog_data_path: "data/spectogram_wavelet_hog_data/"
-  hog_data_path: "data/spectogram_hog_data/"
+  wavelet_db4_hog_data_path: "data/spectogram_wavelet_db4_hog_data/"
+  wavelet_haar_hog_data_path: "data/spectogram_wavelet_haar_hog_data/"
+  hog_data_path: "data/spectogram_hog_data/"  # Será automaticamente sufixado com pixels_per_cell
+  targets_path: "data/y_targets/"
 
 wavelet_config:
   config_1:
@@ -11,3 +12,11 @@ wavelet_config:
   config_2:
     wavelet: "haar"
     mode: "symmetric"
+
+hog_config:
+  orientations: 9
+  pixels_per_cell: [32, 32]
+  cells_per_block: [2, 2]
+  transform_sqrt: True
+  visualize: False
+  

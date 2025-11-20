@@ -1,0 +1,12 @@
+name: music_genre_classification-feature-engineering
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.10
+  - numpy
+  - pywavelets
+  - scikit-image
+  - pyyaml
+  - pandas

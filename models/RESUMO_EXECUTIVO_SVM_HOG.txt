@@ -1,0 +1,110 @@
+================================================================================
+                    RESUMO EXECUTIVO - SVM HOG
+                    Classificação de Gêneros Musicais
+================================================================================
+
+DATA: 16 de Novembro de 2025
+CONFIGURAÇÃO: pixels_per_cell=[128, 128], SVM com kernel RBF
+
+--------------------------------------------------------------------------------
+RESULTADOS PRINCIPAIS
+--------------------------------------------------------------------------------
+
+✅ Acurácia Final: 69.67%
+✅ Melhor Fold: Fold 3 (71.00%)
+✅ Pior Fold: Fold 1 (67.33%)
+
+--------------------------------------------------------------------------------
+MODELO UTILIZADO
+--------------------------------------------------------------------------------
+
+Tipo: SVC (Support Vector Classification) - scikit-learn
+Kernel: RBF (Radial Basis Function)
+Hiperparâmetros Ótimos:
+  - C: 7.54
+  - gamma: 'scale' (automático)
+  - kernel: 'rbf'
+
+--------------------------------------------------------------------------------
+CONFIGURAÇÃO HOG
+--------------------------------------------------------------------------------
+
+- orientations: 9
+- pixels_per_cell: [128, 128]  ← REDUZIDO de [64, 64]
+- cells_per_block: [2, 2]
+- transform_sqrt: True
+
+Features: 540 (redução de 12,960 → 540, ~96% de redução)
+
+--------------------------------------------------------------------------------
+PERFORMANCE POR CLASSE
+--------------------------------------------------------------------------------
+
+EXCELENTE (>85%):
+  - Tango:     90% precision, 92% recall
+  - Bachata:  91% precision, 88% recall
+  - Merengue: 88% precision, 86% recall
+
+INTERMEDIÁRIO (60-70%):
+  - Bolero:    60% precision, 71% recall
+  - Forro:     64% precision, 62% recall
+  - Pagode:    69% precision, 64% recall
+  - Salsa:     64% precision, 67% recall
+  - Sertaneja: 65% precision, 58% recall
+
+DIFICULDADE (<60%):
+  - Axe:   54% precision, 61% recall
+  - Gaucha: 54% precision, 48% recall
+
+--------------------------------------------------------------------------------
+OTIMIZAÇÃO
+--------------------------------------------------------------------------------
+
+Framework: Optuna
+Trials: 20
+Melhor Trial: #14
+Tempo: ~6 segundos total
+
+--------------------------------------------------------------------------------
+ARQUIVOS SALVOS
+--------------------------------------------------------------------------------
+
+Modelos:
+  - svm_hog_fold1.joblib
+  - svm_hog_fold2.joblib
+  - svm_hog_fold3.joblib
+  - svm_hog_final.joblib
+
+Configuração:
+  - svm_hog_best_params.json
+  - scaler_svm_hog.joblib
+  - label_encoder_classes_svm_hog.npy
+
+Documentação:
+  - RELATORIO_COMPLETO_SVM_HOG.md (detalhado)
+  - resultados_consolidados_svm_hog.json (JSON completo)
+  - RESUMO_EXECUTIVO_SVM_HOG.txt (este arquivo)
+
+--------------------------------------------------------------------------------
+PROBLEMAS RESOLVIDOS
+--------------------------------------------------------------------------------
+
+1. ✅ Travamento LinearSVC → Usar SVC com kernel='linear'
+2. ✅ Muitas features → Reduzir pixels_per_cell para [128,128]
+3. ✅ Memória → Features reduzidas tornaram treinamento eficiente
+
+--------------------------------------------------------------------------------
+CONCLUSÃO
+--------------------------------------------------------------------------------
+
+Modelo SVM com HOG é VIÁVEL para classificação de gêneros musicais.
+Acurácia de 69.67% é razoável para problema de 10 classes.
+
+Próximos passos sugeridos:
+- Testar outras configurações HOG
+- Combinar com outras features
+- Aumentar dataset
+- Ensemble methods
+
+================================================================================
+
